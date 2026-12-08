@@ -15,7 +15,7 @@ menyediakan kalender ketersediaan serta laporan rekap pemakaian fasilitas.
 | Ketua / Project Manager & Business Analyst | Sri Mustika Indah Permata Putri | 240605110159 |
 | Anggota / Developer & QA | Agni Galuh Essa Vandriya | 240605110183 |
 
-**Kelas / Semester:** Mobile Programming E / Semester 5
+**Kelas / Semester:** Project Manajement H / Semester 5
 **Dosen Pengampu:** Dr.Ir.Supriyono.,S.Kom.,M.Kom
 **Periode Proyek:** 5 Oktober – 17 November 2026 (32 hari kerja)
 
