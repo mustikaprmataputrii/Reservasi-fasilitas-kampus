@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jenis_fasilitas,jenis.fasilitas.user,model_kampus_jenis_fasilitas,group_reservasi_user,1,0,0,0
+access_fasilitas,fasilitas.user,model_kampus_fasilitas,group_reservasi_user,1,0,0,0
+access_reservasi,reservasi.user,model_kampus_reservasi,group_reservasi_user,1,1,1,0
+access_jenis_fasilitas_admin,jenis.fasilitas.admin,model_kampus_jenis_fasilitas,group_reservasi_admin,1,1,1,1
+access_fasilitas_admin,fasilitas.admin,model_kampus_fasilitas,group_reservasi_admin,1,1,1,1
+access_reservasi_admin,reservasi.admin,model_kampus_reservasi,group_reservasi_admin,1,1,1,1
+access_log_persetujuan_admin,log.persetujuan.admin,model_kampus_log_persetujuan,group_reservasi_admin,1,1,1,1
+access_stakeholder_admin,stakeholder.admin,model_kampus_stakeholder,group_reservasi_admin,1,1,1,1
+access_komunikasi_admin,komunikasi.admin,model_kampus_komunikasi,group_reservasi_admin,1,1,1,1
+access_risiko_admin,risiko.admin,model_kampus_risiko,group_reservasi_admin,1,1,1,1
+access_kasus_uji_admin,kasus.uji.admin,model_kampus_kasus_uji,group_reservasi_admin,1,1,1,1
+access_log_perubahan_admin,log.perubahan.admin,model_kampus_log_perubahan,group_reservasi_admin,1,1,1,1

@@ -1,0 +1,12 @@
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence kode reservasi: RSV/YYYY/0001 -->
+        <record id="seq_kampus_reservasi" model="ir.sequence">
+            <field name="name">Kode Reservasi Fasilitas</field>
+            <field name="code">kampus.reservasi</field>
+            <field name="prefix">RSV/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

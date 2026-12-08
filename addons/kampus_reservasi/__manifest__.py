@@ -1,0 +1,20 @@
+{
+    'name': 'Sistem Reservasi Fasilitas Kampus',
+    'version': '1.2',
+    'summary': 'Modul Reservasi Fasilitas Kampus Berbasis Odoo ERP',
+    'category': 'Services',
+    'author': 'Kelompok 8',
+    'depends': ['base', 'mail', 'website', 'contacts'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'views/reservasi_views.xml',
+        'views/fasilitas_views.xml',
+        'views/manajemen_proyek_views.xml',
+        'views/menu_views.xml',
+        'views/website_templates.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

@@ -1,0 +1,115 @@
+<odoo>
+    <!-- ============ JENIS FASILITAS ============ -->
+    <record id="view_kampus_jenis_fasilitas_list" model="ir.ui.view">
+        <field name="name">kampus.jenis.fasilitas.list</field>
+        <field name="model">kampus.jenis.fasilitas</field>
+        <field name="arch" type="xml">
+            <list string="Jenis Fasilitas">
+                <field name="name"/>
+                <field name="fasilitas_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kampus_jenis_fasilitas_form" model="ir.ui.view">
+        <field name="name">kampus.jenis.fasilitas.form</field>
+        <field name="model">kampus.jenis.fasilitas</field>
+        <field name="arch" type="xml">
+            <form string="Jenis Fasilitas">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ FASILITAS ============ -->
+    <record id="view_kampus_fasilitas_list" model="ir.ui.view">
+        <field name="name">kampus.fasilitas.list</field>
+        <field name="model">kampus.fasilitas</field>
+        <field name="arch" type="xml">
+            <list string="Data Fasilitas">
+                <field name="kode"/>
+                <field name="name"/>
+                <field name="jenis_id"/>
+                <field name="lokasi"/>
+                <field name="kapasitas"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'tersedia'"
+                       decoration-warning="status == 'perawatan'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kampus_fasilitas_form" model="ir.ui.view">
+        <field name="name">kampus.fasilitas.form</field>
+        <field name="model">kampus.fasilitas</field>
+        <field name="arch" type="xml">
+            <form string="Fasilitas">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nama fasilitas"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kode"/>
+                            <field name="jenis_id"/>
+                        </group>
+                        <group>
+                            <field name="lokasi"/>
+                            <field name="kapasitas"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kampus_fasilitas_search" model="ir.ui.view">
+        <field name="name">kampus.fasilitas.search</field>
+        <field name="model">kampus.fasilitas</field>
+        <field name="arch" type="xml">
+            <search string="Cari Fasilitas">
+                <field name="name"/>
+                <field name="kode"/>
+                <field name="lokasi"/>
+                <filter name="f_tersedia" string="Tersedia" domain="[('status','=','tersedia')]"/>
+                <filter name="f_perawatan" string="Dalam Perawatan" domain="[('status','=','perawatan')]"/>
+                <group>
+                    <filter name="g_jenis" string="Jenis" context="{'group_by':'jenis_id'}"/>
+                    <filter name="g_status" string="Status" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_kampus_fasilitas_kanban" model="ir.ui.view">
+        <field name="name">kampus.fasilitas.kanban</field>
+        <field name="model">kampus.fasilitas</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="jenis_id">
+                <templates>
+                    <t t-name="card">
+                        <div class="p-2">
+                            <div class="fw-bold text-primary mb-1">
+                                <field name="kode"/> - <field name="name"/>
+                            </div>
+                            <div class="text-muted small">
+                                <div><i class="fa fa-map-marker me-1"/> <field name="lokasi"/></div>
+                                <div><i class="fa fa-users me-1"/> Kapasitas: <field name="kapasitas"/></div>
+                            </div>
+                            <div class="mt-1">
+                                <field name="status" widget="badge"
+                                       decoration-success="status == 'tersedia'"
+                                       decoration-warning="status == 'perawatan'"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

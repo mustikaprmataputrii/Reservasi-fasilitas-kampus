@@ -1,0 +1,77 @@
+<odoo>
+    <record id="action_kampus_reservasi" model="ir.actions.act_window">
+        <field name="name">Reservasi Fasilitas</field>
+        <field name="res_model">kampus.reservasi</field>
+        <field name="view_mode">kanban,calendar,list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_kampus_reservasi_search"/>
+    </record>
+
+    <record id="action_kampus_fasilitas" model="ir.actions.act_window">
+        <field name="name">Data Fasilitas</field>
+        <field name="res_model">kampus.fasilitas</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_kampus_fasilitas_search"/>
+    </record>
+
+    <record id="action_kampus_jenis_fasilitas" model="ir.actions.act_window">
+        <field name="name">Jenis Fasilitas</field>
+        <field name="res_model">kampus.jenis.fasilitas</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_kampus_log_persetujuan" model="ir.actions.act_window">
+        <field name="name">Log Persetujuan</field>
+        <field name="res_model">kampus.log.persetujuan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Actions untuk LKM 5 & 6 -->
+    <record id="action_kampus_stakeholder" model="ir.actions.act_window">
+        <field name="name">Register Stakeholder</field>
+        <field name="res_model">kampus.stakeholder</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_kampus_stakeholder_search"/>
+    </record>
+
+    <record id="action_kampus_komunikasi" model="ir.actions.act_window">
+        <field name="name">Rencana Komunikasi</field>
+        <field name="res_model">kampus.komunikasi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_kampus_risiko" model="ir.actions.act_window">
+        <field name="name">Register Risiko</field>
+        <field name="res_model">kampus.risiko</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_kampus_risiko_search"/>
+    </record>
+
+    <record id="action_kampus_kasus_uji" model="ir.actions.act_window">
+        <field name="name">Kasus Pengujian</field>
+        <field name="res_model">kampus.kasus.uji</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_kampus_kasus_uji_search"/>
+    </record>
+
+    <record id="action_kampus_log_perubahan" model="ir.actions.act_window">
+        <field name="name">Log Perubahan &amp; Isu</field>
+        <field name="res_model">kampus.log.perubahan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_kampus_log_perubahan_search"/>
+    </record>
+
+    <!-- Menu Utama Backend -->
+    <menuitem id="menu_kampus_reservasi_root" name="Reservasi Kampus" sequence="10"/>
+    <menuitem id="menu_kalender_ketersediaan" name="Kalender &amp; Pengajuan" parent="menu_kampus_reservasi_root" action="action_kampus_reservasi" sequence="1"/>
+    <menuitem id="menu_data_fasilitas" name="Data Fasilitas" parent="menu_kampus_reservasi_root" action="action_kampus_fasilitas" sequence="2"/>
+    <menuitem id="menu_jenis_fasilitas" name="Jenis Fasilitas" parent="menu_kampus_reservasi_root" action="action_kampus_jenis_fasilitas" sequence="3"/>
+    <menuitem id="menu_log_persetujuan" name="Log Persetujuan" parent="menu_kampus_reservasi_root" action="action_kampus_log_persetujuan" sequence="4"/>
+
+    <!-- Menu Manajemen Proyek (LKM 5 & 6) -->
+    <menuitem id="menu_manajemen_proyek_root" name="Manajemen Proyek" sequence="11"/>
+    <menuitem id="menu_stakeholder" name="Stakeholder" parent="menu_manajemen_proyek_root" action="action_kampus_stakeholder" sequence="1"/>
+    <menuitem id="menu_komunikasi" name="Rencana Komunikasi" parent="menu_manajemen_proyek_root" action="action_kampus_komunikasi" sequence="2"/>
+    <menuitem id="menu_risiko" name="Register Risiko" parent="menu_manajemen_proyek_root" action="action_kampus_risiko" sequence="3"/>
+    <menuitem id="menu_kasus_uji" name="Kasus Pengujian" parent="menu_manajemen_proyek_root" action="action_kampus_kasus_uji" sequence="4"/>
+    <menuitem id="menu_log_perubahan" name="Log Perubahan &amp; Isu" parent="menu_manajemen_proyek_root" action="action_kampus_log_perubahan" sequence="5"/>
+</odoo>

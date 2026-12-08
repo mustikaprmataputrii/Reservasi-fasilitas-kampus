@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:18
+    user: root
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      - POSTGRES_DB=postgres
+    restart: always
+    volumes:
+      - ./postgresql:/var/lib/postgresql/18/docker
+
+  odoo19:
+    image: odoo:19
+    user: root
+    depends_on:
+      - db
+    ports:
+      - "10019:8069"
+      - "20019:8072"
+    tty: true
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      - PIP_BREAK_SYSTEM_PACKAGES=1
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./etc/odoo.conf:/etc/odoo/odoo.conf
+    command: odoo --config=/etc/odoo/odoo.conf

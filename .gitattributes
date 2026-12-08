@@ -1,0 +1,16 @@
+# Normalisasi line ending: simpan LF di repo (dipakai Docker/Linux)
+* text=auto eol=lf
+
+# File yang harus tetap biner
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary
+
+# Script shell wajib LF
+*.sh text eol=lf

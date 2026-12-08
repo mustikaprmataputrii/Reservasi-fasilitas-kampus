@@ -1,0 +1,337 @@
+<odoo>
+    <!-- ============ STAKEHOLDER (LKM 5.1) ============ -->
+    <record id="view_kampus_stakeholder_list" model="ir.ui.view">
+        <field name="name">kampus.stakeholder.list</field>
+        <field name="model">kampus.stakeholder</field>
+        <field name="arch" type="xml">
+            <list string="Register Stakeholder">
+                <field name="kode"/>
+                <field name="name"/>
+                <field name="kategori"/>
+                <field name="jabatan"/>
+                <field name="pengaruh" widget="badge"
+                       decoration-danger="pengaruh == 'T'"
+                       decoration-warning="pengaruh == 'S'"
+                       decoration-info="pengaruh == 'R'"/>
+                <field name="pic_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kampus_stakeholder_form" model="ir.ui.view">
+        <field name="name">kampus.stakeholder.form</field>
+        <field name="model">kampus.stakeholder</field>
+        <field name="arch" type="xml">
+            <form string="Stakeholder">
+                <sheet>
+                    <group>
+                        <group string="Identitas">
+                            <field name="kode"/>
+                            <field name="name"/>
+                            <field name="kategori"/>
+                            <field name="jabatan"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group string="Pemetaan">
+                            <field name="pengaruh"/>
+                            <field name="pic_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="kepentingan" placeholder="Apa yang diinginkan stakeholder dari proyek ini?"/>
+                        <field name="strategi" placeholder="Bagaimana tim akan melibatkan stakeholder ini?"/>
+                        <field name="catatan"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kampus_stakeholder_search" model="ir.ui.view">
+        <field name="name">kampus.stakeholder.search</field>
+        <field name="model">kampus.stakeholder</field>
+        <field name="arch" type="xml">
+            <search string="Cari Stakeholder">
+                <field name="name"/>
+                <field name="jabatan"/>
+                <filter name="f_sponsor" string="Sponsor" domain="[('kategori','=','sponsor')]"/>
+                <filter name="f_ops" string="Pengguna Operasional" domain="[('kategori','=','operasional')]"/>
+                <filter name="f_dosen" string="Dosen / Penguji" domain="[('kategori','=','dosen')]"/>
+                <filter name="f_tim" string="Tim Pengembang" domain="[('kategori','=','tim')]"/>
+                <separator/>
+                <filter name="f_T" string="Pengaruh Tinggi" domain="[('pengaruh','=','T')]"/>
+                <group>
+                    <filter name="g_kategori" string="Kategori" context="{'group_by':'kategori'}"/>
+                    <filter name="g_pengaruh" string="Pengaruh" context="{'group_by':'pengaruh'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============ RENCANA KOMUNIKASI (LKM 5.2) ============ -->
+    <record id="view_kampus_komunikasi_list" model="ir.ui.view">
+        <field name="name">kampus.komunikasi.list</field>
+        <field name="model">kampus.komunikasi</field>
+        <field name="arch" type="xml">
+            <list string="Rencana Komunikasi" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="informasi"/>
+                <field name="penerima"/>
+                <field name="media"/>
+                <field name="frekuensi" widget="badge"/>
+                <field name="penanggung_jawab_id"/>
+                <field name="aktif"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kampus_komunikasi_form" model="ir.ui.view">
+        <field name="name">kampus.komunikasi.form</field>
+        <field name="model">kampus.komunikasi</field>
+        <field name="arch" type="xml">
+            <form string="Rencana Komunikasi">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="informasi"/>
+                            <field name="penerima"/>
+                            <field name="media"/>
+                        </group>
+                        <group>
+                            <field name="frekuensi"/>
+                            <field name="penanggung_jawab_id"/>
+                            <field name="aktif"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="stakeholder_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ REGISTER RISIKO (LKM 6.1) ============ -->
+    <record id="view_kampus_risiko_list" model="ir.ui.view">
+        <field name="name">kampus.risiko.list</field>
+        <field name="model">kampus.risiko</field>
+        <field name="arch" type="xml">
+            <list string="Register Risiko" decoration-danger="level == 'kritis'" decoration-warning="level == 'tinggi'">
+                <field name="kode"/>
+                <field name="name"/>
+                <field name="kategori"/>
+                <field name="p"/>
+                <field name="i"/>
+                <field name="skor"/>
+                <field name="level" widget="badge"
+                       decoration-danger="level == 'kritis'"
+                       decoration-warning="level == 'tinggi'"
+                       decoration-info="level == 'sedang'"
+                       decoration-success="level == 'rendah'"/>
+                <field name="pic_id"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kampus_risiko_form" model="ir.ui.view">
+        <field name="name">kampus.risiko.form</field>
+        <field name="model">kampus.risiko</field>
+        <field name="arch" type="xml">
+            <form string="Risiko">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="terbuka,dimonitor,tertutup"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Contoh: Keterlambatan integrasi modul"/></h1>
+                    </div>
+                    <group>
+                        <group string="Penilaian Risiko">
+                            <field name="kode"/>
+                            <field name="kategori"/>
+                            <field name="p"/>
+                            <field name="i"/>
+                            <field name="skor"/>
+                            <field name="level"/>
+                        </group>
+                        <group string="Penanganan">
+                            <field name="pic_id"/>
+                            <field name="tanggal_review"/>
+                            <field name="task_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="respons" placeholder="Apa langkah mitigasi / respons yang diambil?"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kampus_risiko_search" model="ir.ui.view">
+        <field name="name">kampus.risiko.search</field>
+        <field name="model">kampus.risiko</field>
+        <field name="arch" type="xml">
+            <search string="Cari Risiko">
+                <field name="name"/>
+                <field name="pic_id"/>
+                <filter name="f_kritis" string="Kritis" domain="[('level','=','kritis')]"/>
+                <filter name="f_tinggi" string="Tinggi" domain="[('level','=','tinggi')]"/>
+                <filter name="f_terbuka" string="Masih Terbuka" domain="[('status','=','terbuka')]"/>
+                <group>
+                    <filter name="g_level" string="Level" context="{'group_by':'level'}"/>
+                    <filter name="g_kategori" string="Kategori" context="{'group_by':'kategori'}"/>
+                    <filter name="g_pic" string="PIC" context="{'group_by':'pic_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_kampus_risiko_graph" model="ir.ui.view">
+        <field name="name">kampus.risiko.graph</field>
+        <field name="model">kampus.risiko</field>
+        <field name="arch" type="xml">
+            <graph string="Sebaran Risiko" type="bar">
+                <field name="level"/>
+                <field name="kategori"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ============ KASUS UJI (LKM 6.2) ============ -->
+    <record id="view_kampus_kasus_uji_list" model="ir.ui.view">
+        <field name="name">kampus.kasus.uji.list</field>
+        <field name="model">kampus.kasus.uji</field>
+        <field name="arch" type="xml">
+            <list string="Kasus Pengujian">
+                <field name="kode"/>
+                <field name="skenario"/>
+                <field name="requirement"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'pass'"
+                       decoration-danger="status == 'fail'"
+                       decoration-muted="status == 'belum'"/>
+                <field name="penguji_id"/>
+                <field name="tanggal_uji"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kampus_kasus_uji_form" model="ir.ui.view">
+        <field name="name">kampus.kasus.uji.form</field>
+        <field name="model">kampus.kasus.uji</field>
+        <field name="arch" type="xml">
+            <form string="Kasus Pengujian">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="kode"/>
+                            <field name="skenario"/>
+                            <field name="requirement"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="penguji_id"/>
+                            <field name="tanggal_uji"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="hasil_diharapkan"/>
+                        <field name="hasil_aktual"/>
+                        <field name="bukti" placeholder="Screenshot / log uji / tautan commit"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kampus_kasus_uji_search" model="ir.ui.view">
+        <field name="name">kampus.kasus.uji.search</field>
+        <field name="model">kampus.kasus.uji</field>
+        <field name="arch" type="xml">
+            <search string="Cari Kasus Uji">
+                <field name="kode"/>
+                <field name="skenario"/>
+                <field name="requirement"/>
+                <filter name="f_pass" string="Pass" domain="[('status','=','pass')]"/>
+                <filter name="f_fail" string="Fail" domain="[('status','=','fail')]"/>
+                <group>
+                    <filter name="g_status" string="Status" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============ LOG PERUBAHAN & ISU (LKM 6.3) ============ -->
+    <record id="view_kampus_log_perubahan_list" model="ir.ui.view">
+        <field name="name">kampus.log.perubahan.list</field>
+        <field name="model">kampus.log.perubahan</field>
+        <field name="arch" type="xml">
+            <list string="Log Perubahan dan Isu">
+                <field name="tanggal"/>
+                <field name="tipe" widget="badge"
+                       decoration-info="tipe == 'perubahan'"
+                       decoration-warning="tipe == 'isu'"
+                       decoration-danger="tipe == 'bug'"/>
+                <field name="judul"/>
+                <field name="pic_id"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'selesai'"
+                       decoration-warning="status == 'proses'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kampus_log_perubahan_form" model="ir.ui.view">
+        <field name="name">kampus.log.perubahan.form</field>
+        <field name="model">kampus.log.perubahan</field>
+        <field name="arch" type="xml">
+            <form string="Log Perubahan / Isu">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="terbuka,proses,selesai"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="tanggal"/>
+                            <field name="tipe"/>
+                            <field name="judul"/>
+                        </group>
+                        <group>
+                            <field name="pic_id"/>
+                            <field name="task_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="dampak"/>
+                        <field name="keputusan"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kampus_log_perubahan_search" model="ir.ui.view">
+        <field name="name">kampus.log.perubahan.search</field>
+        <field name="model">kampus.log.perubahan</field>
+        <field name="arch" type="xml">
+            <search string="Cari Log Perubahan">
+                <field name="judul"/>
+                <field name="pic_id"/>
+                <filter name="f_bug" string="Bug" domain="[('tipe','=','bug')]"/>
+                <filter name="f_isu" string="Isu" domain="[('tipe','=','isu')]"/>
+                <filter name="f_perubahan" string="Perubahan" domain="[('tipe','=','perubahan')]"/>
+                <group>
+                    <filter name="g_tipe" string="Tipe" context="{'group_by':'tipe'}"/>
+                    <filter name="g_status" string="Status" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>
